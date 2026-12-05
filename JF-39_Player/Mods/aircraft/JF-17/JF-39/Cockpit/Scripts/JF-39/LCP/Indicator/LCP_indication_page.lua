@@ -1,4 +1,4 @@
-dofile(LockOn_Options.script_path.."/JF-39/LCP/Indicator/Displays_def.lua")
+dofile(LockOn_Options.script_path.."/JF-39/LCP/Indicator/LCP_def.lua")
 
 JF17_COM1_FREQ  = get_param_handle("JF17_COM1_FREQ")
 JF17_COM2_FREQ  = get_param_handle("JF17_COM2_FREQ")
@@ -349,8 +349,6 @@ textParamWithOpacity(
     "Gripen_Font_LCP",
     "CenterCenter"
 )
-
-
 ----------------------------------------------------------------------------------------
---                    File by whisky.actual@gmail.com - v.1.5.1                       --
+--                    File by whisky.actual@gmail.com - v.1.6.0                       --
 ----------------------------------------------------------------------------------------

@@ -1,4 +1,4 @@
-dofile(LockOn_Options.script_path.."/JF-39/LCP/Indicator/Displays_def.lua")
+dofile(LockOn_Options.script_path.."/JF-39/LCP/Indicator/LCP_def.lua")
 dofile(LockOn_Options.common_script_path.."devices_defs.lua")
 dofile(LockOn_Options.common_script_path .. "elements_defs.lua")
 
@@ -33,3 +33,7 @@ nav_total_field_of_view_LCP.isvisible		= false
 Add(nav_total_field_of_view_LCP)
  
 dofile(LockOn_Options.script_path.."/JF-39/LCP/Indicator/LCP_indication_page.lua")
+
+----------------------------------------------------------------------------------------
+--                    File by whisky.actual@gmail.com - v.1.6.0                       --
+----------------------------------------------------------------------------------------

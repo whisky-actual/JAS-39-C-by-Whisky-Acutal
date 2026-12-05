@@ -6,7 +6,7 @@ purposes             = {render_purpose.SCREENSPACE_INSIDE_COCKPIT, render_purpos
 
 local page_path = LockOn_Options.script_path.."DebugWindow/Indicator/"
 
--- ��ҳ�涨��
+--
 local sub_pages_ID ={
     LUA_PAGE_BASE    = 0,
 }
@@ -15,7 +15,7 @@ page_subsets = {
     [sub_pages_ID.LUA_PAGE_BASE    ] = page_path .. "debug_page_base.lua",
 }
 
--- ҳ�涨��
+--
 local page_ID = {
     PAGE_BASE = 0,
 }

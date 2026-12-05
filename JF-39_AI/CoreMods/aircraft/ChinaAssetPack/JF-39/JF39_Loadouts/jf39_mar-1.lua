@@ -276,7 +276,7 @@ if use_agm88_scheme_sead then
         abs_err_val         = 1,
         
         lock_manual_target_types_only = 0,
-        filter_ignore_strings = {"EWR", "ewr"},
+        --filter_ignore_strings = {"EWR", "ewr"},
 		
 		guide_to_last_pos	= true,
     }

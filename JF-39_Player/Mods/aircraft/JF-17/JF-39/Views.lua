@@ -2,7 +2,7 @@ ViewSettings = {
     Cockpit = {
         [1] = {-- player slot 1
             CameraViewAngleLimits   = {20.0000, 140.0000},
-            CockpitLocalPoint       = {-0.060, 0.000, 0.000},
+            CockpitLocalPoint       = {4.50, 0.625, 0.000},
             CameraAngleRestriction  = {false, 90.000000, 0.500000},
             CameraAngleLimits       = {200, -90.000000, 90.000000},
             EyePoint                = {0.06000, 0.12000, 0.000000},
@@ -153,5 +153,5 @@ SnapViews = {
 },
 }
 ----------------------------------------------------------------------------------------
---                    File by whisky.actual@gmail.com - v.1.3.0                       --
+--                    File by whisky.actual@gmail.com - v.1.6.0                       --
 ----------------------------------------------------------------------------------------

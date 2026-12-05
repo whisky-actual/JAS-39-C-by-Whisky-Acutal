@@ -8,8 +8,6 @@ _ = gettext.translate
 
 dtime = 0.2
 
-parse_f10_fp = true
-
 --
 DTC_FAILURE_CARD_BROKEN = 0
 DTC_FAILURE_DATA_CRC = 1

@@ -1210,7 +1210,7 @@ Guns = {
             },
             {
 --				=== Pods ===
-                { CLSID = "DIS_WMD7", attach_point_position ={ 0.07, -0.23, 0.0}, arg_value = 0.5 },
+                { CLSID = "DIS_WMD7", attach_point_position ={ 0.07, 0.0, 0.0}, arg_value = 0.5 },
 
 --				=== Remove pylon ===		
 				{ CLSID = "<CLEAN>", arg_value = 1},

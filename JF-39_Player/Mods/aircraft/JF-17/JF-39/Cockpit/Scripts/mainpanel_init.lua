@@ -28,8 +28,7 @@ draw_pilot                  = true
 external_model_canopy_arg   = 38
 
 use_external_views          = false
-cockpit_local_point         = {4.50, 0.625, 0.000}-- JF-39 Cockpit Position
---cockpit_local_point         = {4.62, 0.670, 0.000}-- JF-17 Cockpit Position
+--cockpit_local_point         = {4.62, 0.670, 0.000}
 
 day_texture_set_value       = 0.0
 night_texture_set_value     = 0.1
@@ -41,10 +40,10 @@ livery = "default"
 --------------------------------------------------------------------------------
 mirrors_data =
 {
-    center_point      = {0.20,0.025,0.00},  --{ 0.423, 0.115, 0.00 }, difference from cockpit_local_point {3.715, 0.29, 0.0},
-    width             = math.rad(50), --0.265, --integrated (keep in mind that mirrors can be none planar )
-    aspect            = 1.20,
-    rotation          = math.rad(0);
+    center_point      = {0.3,0.0,0.0},  --{ 0.423, 0.115, 0.00 }, difference from cockpit_local_point {3.715, 0.29, 0.0},
+    width             = math.rad(70), --0.265, --integrated (keep in mind that mirrors can be none planar )
+    aspect            = 1.0,
+    rotation          = math.rad(20);
     animation_speed   = 2.0;
     --near_clip         = 0.1;
     --middle_clip       = 10;
@@ -105,15 +104,9 @@ create_mirror(cpt_args.MIRROR_RIGHT)
 create_mirror(cpt_args.MIRROR_CENTER)
 create_mirror(cpt_args.MIRROR_LEFT)
 
---------------------------------------------------------------------------------
--- Stick_Show_Hide_Toggle
---------------------------------------------------------------------------------
 
-Stick_Show_Hide_Toggle                = CreateGauge("parameter")
-Stick_Show_Hide_Toggle.arg_number     = 982
-Stick_Show_Hide_Toggle.input          = {0, 1}
-Stick_Show_Hide_Toggle.output         = {0, 1}
-Stick_Show_Hide_Toggle.parameter_name = "Stick_Show_Hide_Toggle"
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Z_test =
 {
@@ -124,10 +117,6 @@ Z_test =
 dofile(LockOn_Options.common_script_path.."tools.lua")
 livery = find_custom_livery("JF-17","default")
 
-shape_name = get_livery_setting_from_plugin("JF-17", "CPTModel", "JF-17-CPT")
+--shape_name = get_livery_setting_from_plugin("JF-17", "CPTModel", "JF-17-CPT")
 
-----------------------------------------------------------------------------------------
 need_to_be_closed = true -- close lua state after initialization
-----------------------------------------------------------------------------------------
---                    File by whisky.actual@gmail.com - v.1.4.0                       --
-----------------------------------------------------------------------------------------

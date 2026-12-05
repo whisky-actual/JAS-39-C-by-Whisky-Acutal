@@ -6,7 +6,7 @@ SetCustomScale(1.0)
 SYMBOL_PIXELS_X = 88 -- pi
 SYMBOL_PIXELS_Y = 128
 
-INDTEXTURE_PATH = LockOn_Options.script_path.."../Scripts/JF-39/Textures/IndicationTextures/"
+INDTEXTURE_PATH = LockOn_Options.script_path.."../Textures/IndicationTextures/"
 local font_desc = {
     texture     = INDTEXTURE_PATH.."font_HUD.dds",
     size        = {10, 10},
@@ -699,6 +699,4 @@ for i=1, #(text_data) do
     AddElement(text_strpoly)
     text_strpoly = nil
 end
-----------------------------------------------------------------------------------------
---                    File by whisky.actual@gmail.com - v.1.4.0                       --
-----------------------------------------------------------------------------------------
+

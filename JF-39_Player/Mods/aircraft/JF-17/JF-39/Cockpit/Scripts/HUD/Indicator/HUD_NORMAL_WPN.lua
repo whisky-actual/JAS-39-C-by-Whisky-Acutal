@@ -645,5 +645,5 @@ standoff_wpn_nolaunch.parent_element = standoff_base.name
 standoff_wpn_nolaunch.controllers    = {{"standoff_wpn_nolaunch"}}
 AddElementObject(standoff_wpn_nolaunch)
 ----------------------------------------------------------------------------------------
---                    File by whisky.actual@gmail.com - v.1.4.0                       --
+--                    File by whisky.actual@gmail.com - v.1.6.0                       --
 ----------------------------------------------------------------------------------------

@@ -95,7 +95,7 @@ local texts ={
     {value="VVI",  alignment="LeftCenter", formats={"%s"}, init_pos={ 100, -110}, ctrls={{"hud_txt_rwin9"},{"hud_check_declutter"},}},-- Veritcal Velocity
     {value="RALT", alignment="LeftCenter",  formats={"%s"}, init_pos={ 100, -125}, ctrls={{"hud_txt_rwin3"},} },--Radar ALT
     {value="DT",   alignment="LeftCenter",  formats={"%s"}, init_pos={ 100, -140}, ctrls={{"hud_txt_rwin6", -9.418/2},} },--Time to Destination
-    {value="KTS",  alignment="LeftCenter",  formats={"%s"}, init_pos={ 100, -165}, ctrls={{"hud_txt_rwin5"},} },--
+    --{value="KTS",  alignment="LeftCenter",  formats={"%s"}, init_pos={ 100, -165}, ctrls={{"hud_txt_rwin5"},} },-- Angle to Target
 
    --Center  
     {value="FPL",  alignment="LeftCenter",  formats={"%s"}, init_pos={-025, -165}, ctrls={{"hud_txt_rwin7", -9.418},} },--Flight Plan Leg
@@ -189,5 +189,5 @@ dofile(LockOn_Options.script_path .. "HUD/Indicator/HUD_NORMAL_WPN.lua")
 dofile(LockOn_Options.script_path .. "HUD/Indicator/HUD_NORMAL_NAV.lua")
 
 ----------------------------------------------------------------------------------------
---                    File by whisky.actual@gmail.com - v.1.4.0                       --
+--                    File by whisky.actual@gmail.com - v.1.6.0                       --
 ----------------------------------------------------------------------------------------

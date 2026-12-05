@@ -137,8 +137,8 @@ local function use_weapon_version(version)
         --weapon['LS_6_500']  = 'LS_6_500_1' --GBU_39
         weapon['WMD7']      = 'WMD7_1' -- AAQ-28 (LITENING), AAQ-28 (Sniper XR), ASQ-228 (ATFLIR)
 
-    elseif version == '510th' then
-        -- 510th internal testing or custom config
+    elseif version == 'RCAF' then
+        -- RCAF internal testing or custom config
         weapon['IRAAM']     = 'IR4'--jf39_iris-t, jf39_a-darter, jf39_python-5, us_AIM-9X, us_aim-9l, jf39_aim-132
         weapon['BVRAAM']    = 'BVR2' --Meteor, AIM-120C, I-Derby ER, AIM-120B
         --weapon['BRM1']      = 'BRM1_1' --Brimstone
@@ -346,14 +346,15 @@ local weapon_type =
 		['BVR2'] = {picture = _('us_aim-120c.png'),  wstype = 'weapons.missiles.AIM_120C', 		display_name = _('AIM-120C AMRAAM Active Rdr AAM'),   shape = _('aim-120c'), 	 cx_pil = 0.00061, mass = 161.5},
 		['BVR3'] = {picture = _('jf39_i-derby.png'), wstype = 'weapons.missiles.jf39_i-derby', 	display_name = _('I-Derby ER BVRAAM Active Rdr AAM'), shape = _('jf39_i-derby'), cx_pil = 0.00059, mass = 118.0},
 		['BVR4'] = {picture = _('us_aim-120b.png'),  wstype = 'weapons.missiles.AIM_120', 		display_name = _('AIM-120B AMRAAM Active Rdr AAM'),	  shape = _('aim-120b'),     cx_pil = 0.00061, mass = 156.0},
+		['BVR5'] = {picture = _('pl12.png'),  	 	 wstype = 'weapons.missiles.SD-10', 		display_name = _('SD-10 BVRAAM Active Rdr AAM'),	  shape = _('sd10_model'),   cx_pil = 0.00061, mass = 156.0},
 	
         ['TYPE200_1'] = {picture = _('SB71HD.png'), wstype = HEBOMBD, display_name = _('SB M/71 120kg GP Bomb High-drag x4'), shape = _('SB71HD'), cx_pil = 0.000350, mass = 241.0},
         ['TYPE200_2'] = {picture = _('Lysb71.png'), wstype = HEBOMB,  display_name = _('SB M/71 120kg GP Bomb Low-drag x4'),  shape = _('SB71LD'), cx_pil = 0.000350, mass = 241.0},
 
-        ['LS_6_100_1'] = {picture = _('GBU54.png'), wsType = GBU_54_V_1B, display_name = _('GBU-54(V)1/B - LJDAM, 500lb Laser & GPS Guided Bomb LD'), shape = _('GBU-54'), cx_pil = 0.000350, mass = 241.0},
-		       
-		['LS_6_250_1'] = {picture = _('GBU38.png'), wsType = GBU_38_V_1B, display_name = _('GBU-38(V)1/B - JDAM, 500lb GPS Guided Bomb'),			  shape = _('GBU-38'), cx_pil = 0.000350, mass = 241.0},
+		['LS_6_100_1'] = {picture = _('GBU38.png'), wsType = GBU_38_V_1B, display_name = _('GBU-38(V)1/B - JDAM, 500lb GPS Guided Bomb'),			  shape = _('GBU-38'), cx_pil = 0.000350, mass = 241.0},
 		
+        ['LS_6_250_1'] = {picture = _('GBU54.png'), wsType = GBU_54_V_1B, display_name = _('GBU-54(V)1/B - LJDAM, 500lb Laser & GPS Guided Bomb LD'), shape = _('GBU-54'), cx_pil = 0.000350, mass = 241.0},
+		       
 		['GB6_1']  	  = {picture = _('AGM154.png'), wstype = 'weapons.missiles.AGM_154A',	   display_name = _('AGM-154A - JSOW CEB (CBU-type)'), 						  cx_pil = 0.0018, mass = 484},
 		
 		['GB6_HE_1']  = {picture = _('AGM154.png'), wstype = 'weapons.missiles.AGM_154B',	   display_name = _('AGM-154B - JSOW Anti-Armour'), 						  cx_pil = 0.0018, mass = 484},

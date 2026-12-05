@@ -9,9 +9,6 @@ _ = gettext.translate
 
 dtime = 1.0 / 32
 
-jsow_jdam_range_type = 0
-laser_aim_type       = 0
-
 MWMMC_FAILURE     = 0
 MWMMC_FAILURE_CPU = 1
 MWMMC_FAILURE_IOC = 2

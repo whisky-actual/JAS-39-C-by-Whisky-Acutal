@@ -34,5 +34,5 @@ tgt_heading_poly.parent_element = 'target_designator'
 AddElementObject(tgt_heading_poly)
 
 ----------------------------------------------------------------------------------------
---                    File by whisky.actual@gmail.com - v.1.3.0                       --
+--                    File by whisky.actual@gmail.com - v.1.6.0                       --
 ----------------------------------------------------------------------------------------

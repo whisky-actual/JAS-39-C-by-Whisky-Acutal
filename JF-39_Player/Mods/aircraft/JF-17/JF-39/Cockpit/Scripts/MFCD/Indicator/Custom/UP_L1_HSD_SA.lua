@@ -326,5 +326,5 @@ SQUARE.controllers    	= {{"opacity_using_parameter",0}}
 AddToUpper(SQUARE)
 ]]
 ----------------------------------------------------------------------------------------
---                    File by whisky.actual@gmail.com - v.1.3.0                       --
+--                    File by whisky.actual@gmail.com - v.1.6.0                       --
 ----------------------------------------------------------------------------------------

@@ -376,5 +376,5 @@ tex_poly.additive_alpha = false
 AddToUpper(tex_poly)
 tex_poly = nil
 ----------------------------------------------------------------------------------------
---                    File by whisky.actual@gmail.com - v.1.4.0                       --
+--                    File by whisky.actual@gmail.com - v.1.6.0                       --
 ----------------------------------------------------------------------------------------

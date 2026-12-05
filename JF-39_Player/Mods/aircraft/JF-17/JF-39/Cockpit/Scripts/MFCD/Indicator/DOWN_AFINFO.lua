@@ -2,16 +2,61 @@ dofile(LockOn_Options.script_path .. "MFCD/MFCDs_defs.lua")
 
 local page_root = create_page_root()
 
+local MAT_DARK_GREY = MakeMaterial(nil, {60, 60, 60, 255})
+local MAT_BLACK     = MakeMaterial(nil, {0, 0, 0, 240})
 
+---------------------------------------------------------
+-- 1. Base Black Background (Renders when JF39_MFCD = 0)
+---------------------------------------------------------
+local lower_bg_black           = CreateElement "ceMeshPoly"
+lower_bg_black.name            = "lower_section_bg_black"
+lower_bg_black.material        = MAT_BLACK
+lower_bg_black.primitivetype   = "triangles"
+lower_bg_black.init_pos        = {0, -0.12, 0}
+lower_bg_black.vertices        = {
+    {-1.0,  0.55},
+    { 1.0,  0.55},
+    { 1.0, -0.35},
+    {-1.0, -0.35}
+}
+lower_bg_black.indices         = DEF_BOX_INDICES
+lower_bg_black.isdraw          = true
+lower_bg_black.isvisible       = true
+AddToLOWER(lower_bg_black)
 
+---------------------------------------------------------
+-- 2. Grey Background (Renders ONLY when JF39_MFCD = 1)
+---------------------------------------------------------
+local lower_bg_grey            = CreateElement "ceMeshPoly"
+lower_bg_grey.name             = "lower_section_bg_grey"
+lower_bg_grey.material         = MAT_DARK_GREY
+lower_bg_grey.primitivetype    = "triangles"
+lower_bg_grey.init_pos        = {0, -0.12, 0}
+lower_bg_grey.vertices        = {
+    {-1.0,  0.55},
+    { 1.0,  0.55},
+    { 1.0, -0.45},
+    {-1.0, -0.45}
+}
+lower_bg_grey.indices         = DEF_BOX_INDICES
+lower_bg_grey.isdraw          = true
+lower_bg_grey.isvisible       = true
+lower_bg_grey.use_mipfilter   = false
+lower_bg_grey.additive_alpha  = false
+lower_bg_grey.element_params  = {"JF39_MFCD"}
+-- "parameter_in_range", <param_index>, <min_val>, <max_val>
+lower_bg_grey.controllers     = {{"parameter_in_range", 0, 0.9, 1.1}}
+AddToLOWER(lower_bg_grey)
+
+local text_strpoly
+
+-- OSB Text
 local osb_txt = {
     {
         value="NEXT", init_pos={MFCD_FONT_R_HORI_X, MFCD_FONT_LR6_Y}, align="RightCenter",
-        --ctrls = {{"nav_afinfo_page"}},
     },
     {
         value="BACK", init_pos={MFCD_FONT_R_HORI_X, MFCD_FONT_LR7_Y}, align="RightCenter",
-        --ctrls = {{"nav_afinfo_page"}},
     },
     {
         value="RTN",  init_pos={MFCD_FONT_R_HORI_X, MFCD_FONT_LR8_Y}, align="RightCenter",
@@ -19,7 +64,7 @@ local osb_txt = {
 }
 
 for i=1, #(osb_txt) do
-    text_strpoly                = CreateElement "ceStringPoly"
+    text_strpoly                  = CreateElement "ceStringPoly"
     text_strpoly.material       = MFCD_FONT_DEF
     text_strpoly.stringdefs     = MFCD_STRINGDEFS_DEF_X08
     text_strpoly.init_pos       = osb_txt[i].init_pos
@@ -41,40 +86,37 @@ for i=1, #(osb_txt) do
     text_strpoly = nil
 end
 
-
-
--- 内容部分
+-- 内容部分 (Data List)
 local textsDown = {
     {
         init_pos = {-0.65, 0.25}, alignment = "LeftCenter", stringdefs = MFCD_STRINGDEFS_DEF_X08,
-        value = "NO.   DIS   BRG     ALT   ILS   TCN",
+        value = "NO.   DIS    BRG     ALT    ILS    TCN",
     },
     {
         init_pos = {-0.65, 0.17}, alignment = "LeftCenter", stringdefs = MFCD_STRINGDEFS_DEF_X08,
-        value = "00      0     0    1693            ", ctrls = {{"nav_afinfo_list", 0}},
+        value = "00      0    0    1693                ", ctrls = {{"nav_afinfo_list", 0}},
     },
     {
         init_pos = {-0.65, 0.10}, alignment = "LeftCenter", stringdefs = MFCD_STRINGDEFS_DEF_X08,
-        value = "00      0     0    1693            ", ctrls = {{"nav_afinfo_list", 1}},
+        value = "00      0    0    1693                ", ctrls = {{"nav_afinfo_list", 1}},
     },
     {
         init_pos = {-0.65, 0.03}, alignment = "LeftCenter", stringdefs = MFCD_STRINGDEFS_DEF_X08,
-        value = "00      0     0    1693            ", ctrls = {{"nav_afinfo_list", 2}},
+        value = "00      0    0    1693                ", ctrls = {{"nav_afinfo_list", 2}},
     },
     {
         init_pos = {-0.65, -0.04}, alignment = "LeftCenter", stringdefs = MFCD_STRINGDEFS_DEF_X08,
-        value = "00      0     0    1693            ", ctrls = {{"nav_afinfo_list", 3}},
+        value = "00      0    0    1693                ", ctrls = {{"nav_afinfo_list", 3}},
     },
     {
         init_pos = {-0.65, -0.11}, alignment = "LeftCenter", stringdefs = MFCD_STRINGDEFS_DEF_X08,
-        value = "00      0     0    1693            ", ctrls = {{"nav_afinfo_list", 4}},
+        value = "00      0    0    1693                ", ctrls = {{"nav_afinfo_list", 4}},
     },
     {
         init_pos = {-0.65, -0.18}, alignment = "LeftCenter", stringdefs = MFCD_STRINGDEFS_DEF_X08,
-        value = "00      0     0    1693            ", ctrls = {{"nav_afinfo_list", 5}},
+        value = "00      0    0    1693                ", ctrls = {{"nav_afinfo_list", 5}},
     },
 }
-
 
 for i=1, #(textsDown) do
     text_strpoly                 = CreateElement "ceStringPoly"
@@ -105,3 +147,34 @@ for i=1, #(textsDown) do
     text_strpoly = nil
 end
 
+local foreground_osb_txt = {
+    {
+        value = "D2",
+        init_pos = {MFCD_FONT_UD2_X, MFCD_FONT_D_Y - LOW_CY},
+        ctrls = {{"check_display"}, {"DOWN_osb_d2_txt"}},
+    },
+    {
+        value = "SOI",
+        init_pos = {MFCD_FONT_UD3_X, MFCD_FONT_D_Y - LOW_CY},
+        ctrls = {{"check_display"}, {"BASE_isSOI"}},
+    },
+    {
+        value = "D4",
+        init_pos = {MFCD_FONT_UD4_X, MFCD_FONT_D_Y - LOW_CY},
+        ctrls = {{"check_display"}, {"DOWN_osb_d4_txt"}},
+    },
+}
+
+for i=1, #(foreground_osb_txt) do
+    local foreground_osb = CreateElement "ceStringPoly"
+    foreground_osb.material       = MFCD_FONT_DEF
+    foreground_osb.stringdefs     = MFCD_STRINGDEFS_DEF_X08
+    foreground_osb.init_pos       = foreground_osb_txt[i].init_pos
+    foreground_osb.alignment      = "CenterCenter"
+    foreground_osb.value          = foreground_osb_txt[i].value
+    foreground_osb.controllers    = foreground_osb_txt[i].ctrls
+    AddToLOWER(foreground_osb)
+end
+----------------------------------------------------------------------------------------
+--                    File by whisky.actual@gmail.com - v.1.6.0                       --
+----------------------------------------------------------------------------------------

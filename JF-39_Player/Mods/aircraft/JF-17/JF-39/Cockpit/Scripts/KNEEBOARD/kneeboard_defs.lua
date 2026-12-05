@@ -126,5 +126,5 @@ end
 
 add_picture(LockOn_Options.script_path.."../Scripts/JF-39/Textures/IndicationTextures/kneebrd_page.dds")
 ----------------------------------------------------------------------------------------
---                    File by whisky.actual@gmail.com - v.1.3.0                       --
+--                    File by whisky.actual@gmail.com - v.1.6.0                       --
 ----------------------------------------------------------------------------------------

@@ -264,7 +264,6 @@ color_green_day     = {0.0, 0.0, 0.0} --SAAB Black {0, 0, 0}
 --color_green_day    = {0, 1.0, 0}
 --color_green_night  = {0, 0.5, 0}
 
-
 color_blue_night    = {0.0, 0.5, 0.0}
 color_blue_day      = {0.0, 1.0, 0.0}
 
@@ -337,5 +336,5 @@ function MFCD_set_screenspace_displacement(aspect, left_center_right, zoom_value
     dedicated_viewport_arcade = {default_x,         0, default_width, default_height}
 end
 ----------------------------------------------------------------------------------------
---                    File by whisky.actual@gmail.com - v.1.4.0                       --
+--                    File by whisky.actual@gmail.com - v.1.6.0                       --
 ----------------------------------------------------------------------------------------

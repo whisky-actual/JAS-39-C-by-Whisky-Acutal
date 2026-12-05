@@ -7,8 +7,8 @@ local text_strpoly
 local texts ={  
     --{value="FPL",  alignment="CenterCenter",  formats={"%s"}, init_pos={-025, -165}, ctrls={{"hud_txt_rwin7", -9.418},} },--Flight Plan Leg
     --{value="HDG", alignment="CenterCenter", name = "hud_hdg_txt", formats={"%s"}, init_pos={0, 300}, params={"JF39_HMD","JF39_HMD_HORIZONTAL_VIEW","JF39_HMD_VERTICAL_VIEW"}, ctrls={{"parameter_in_range" ,0, 0.9,1.1},{"parameter_in_range" ,1, 25,360},{"parameter_in_range" ,2, -35,190},{"hud_txt_hdg"},{"hud_check_declutter"}},},--Heading value
-    {value="ARM",  alignment="CenterCenter",  formats={"%s"}, init_pos={0, -125}, params={"JF39_HMD","JF39_HMD_HORIZONTAL_VIEW","JF39_HMD_VERTICAL_VIEW"}, ctrls={{"parameter_in_range" ,0, 0.9,1.1},{"parameter_in_range" ,1, 25,360},{"parameter_in_range" ,2, -35,190},{"hud_txt_lwin5"}}, },--Selected weapon
-    {value="MODE",alignment="CenterCenter",  formats={"%s"},  init_pos={0, -155}, params={"JF39_HMD","JF39_HMD_HORIZONTAL_VIEW","JF39_HMD_VERTICAL_VIEW"}, ctrls={{"parameter_in_range" ,0, 0.9,1.1},{"parameter_in_range" ,1, 25,360},{"parameter_in_range" ,2, -35,190},{"hud_txt_lwin6"}},},--Mode
+    {value="ARM",  alignment="CenterCenter",  formats={"%s"}, init_pos={0, -155}, params={"JF39_HMD","JF39_HMD_HORIZONTAL_VIEW","JF39_HMD_VERTICAL_VIEW"}, ctrls={{"parameter_in_range" ,0, 0.9,1.1},{"parameter_in_range" ,1, 25,360},{"parameter_in_range" ,2, -35,190},{"hud_txt_lwin5"}}, },--Selected weapon
+    --{value="MODE",alignment="CenterCenter",  formats={"%s"},  init_pos={0, -155}, params={"JF39_HMD","JF39_HMD_HORIZONTAL_VIEW","JF39_HMD_VERTICAL_VIEW"}, ctrls={{"parameter_in_range" ,0, 0.9,1.1},{"parameter_in_range" ,1, 25,360},{"parameter_in_range" ,2, -35,190},{"hud_txt_lwin6"}},},--Mode
     {value="*",   alignment="CenterCenter", formats={"%s"},   init_pos={0, 0}, params={"JF39_HMD","JF39_HMD_HORIZONTAL_VIEW","JF39_HMD_VERTICAL_VIEW"}, ctrls={{"parameter_in_range" ,0, 0.9,1.1},{"parameter_in_range" ,1, 25,360},{"parameter_in_range" ,2, -35,190},{"hud_txt_lwin7"}},},--HUD SOI
     {value="RANGE",alignment="CenterCenter",  formats={"%s"}, init_pos={0, -25}, params={"JF39_HMD","JF39_HMD_HORIZONTAL_VIEW","JF39_HMD_VERTICAL_VIEW"}, ctrls={{"parameter_in_range" ,0, 0.9,1.1},{"parameter_in_range" ,1, 25,360},{"parameter_in_range" ,2, -35,190},{"hud_txt_rwin4"}},},-- Distance to Target
     
@@ -48,6 +48,133 @@ end
 ----------------------------------------------------------------------------------------
 -- JF-39 HMD Elements
 ----------------------------------------------------------------------------------------
+local function addHMDHalfCircle()
+    local radius = 260
+    local numPoints = 72
+    local vertices = {}
+    local startAngle = math.rad(180)
+    local step = math.rad(180) / numPoints
+
+    for i = 0, numPoints do
+        local angle = startAngle + i * step
+        vertices[i + 1] = {radius * math.cos(angle), radius * math.sin(angle)}
+    end
+
+    local hmdBase = CreateElement "ceSimple"
+    hmdBase.name = "JF39_HMD_HalfCircle_Base"
+    hmdBase.init_pos = {0, 75, 0}
+    hmdBase.init_rot = {0, 0, 0}
+    hmdBase.element_params = {"JF39_HMD", "JF39_HMD_HORIZONTAL_VIEW", "JF39_HMD_VERTICAL_VIEW", "ROLL_HUD"}
+    hmdBase.controllers = {
+        {"parameter_in_range", 0, 0.9, 1.1},
+        {"parameter_in_range", 1, 25, 360},
+        {"parameter_in_range", 2, -35, 190},
+        {"rotate_using_parameter", 3, -1}
+    }
+    AddHUDElement(hmdBase)
+
+    local halfCircle = CreateElement "ceSimpleLineObject"
+    halfCircle.name = "JF39_HMD_HalfCircle"
+    halfCircle.width = 1.5
+    halfCircle.vertices = vertices
+    halfCircle.material = HUD_MAT_DEF
+    halfCircle.parent_element = hmdBase.name
+    halfCircle.init_pos = {0, 0, 0}
+    halfCircle.init_rot = {0, 0, 0}
+    halfCircle.element_params = {"JF39_HMD", "JF39_HMD_HORIZONTAL_VIEW", "JF39_HMD_VERTICAL_VIEW"}
+    halfCircle.controllers = {
+        {"parameter_in_range", 0, 0.9, 1.1},
+        {"parameter_in_range", 1, 25, 360},
+        {"parameter_in_range", 2, -35, 190}
+    }
+    halfCircle.h_clip_relation = h_clip_relations.NULL
+    halfCircle.level = HUD_DEFAULT_LEVEL
+    halfCircle.isdraw = true
+    halfCircle.isvisible = true
+    halfCircle.use_mipfilter = true
+    halfCircle.additive_alpha = true
+    halfCircle.collimated = true
+    Add(halfCircle)
+
+    local edgeTicks = {
+        {name = "JF39_HMD_HalfCircle_LeftTick", x = -radius + 1.5, vertices = {{-25, 0}, {0, 0}}},
+        {name = "JF39_HMD_HalfCircle_RightTick", x = radius - 1.5, vertices = {{0, 0}, {25, 0}}}
+    }
+    local edgeTickVariants = {
+        {nameSuffix = "", parent = hmdBase.name, y = 0},
+        {nameSuffix = "_Fixed", y = 75}
+    }
+
+    for _, tickData in ipairs(edgeTicks) do
+        for _, variant in ipairs(edgeTickVariants) do
+            local tick = CreateElement "ceSimpleLineObject"
+            tick.name = tickData.name .. variant.nameSuffix
+            tick.width = 1.5
+            tick.vertices = tickData.vertices
+            tick.material = HUD_MAT_DEF
+            tick.parent_element = variant.parent
+            tick.init_pos = {tickData.x, variant.y, 0}
+            tick.init_rot = {0, 0, 0}
+            tick.element_params = {"JF39_HMD", "JF39_HMD_HORIZONTAL_VIEW", "JF39_HMD_VERTICAL_VIEW"}
+            tick.controllers = {
+                {"parameter_in_range", 0, 0.9, 1.1},
+                {"parameter_in_range", 1, 25, 360},
+                {"parameter_in_range", 2, -35, 190}
+            }
+            tick.h_clip_relation = h_clip_relations.NULL
+            tick.level = HUD_DEFAULT_LEVEL
+            tick.isdraw = true
+            tick.isvisible = true
+            tick.use_mipfilter = true
+            tick.additive_alpha = true
+            tick.collimated = true
+            Add(tick)
+        end
+    end
+
+    local chevrons = {
+        {
+            name = "JF39_HMD_HalfCircle_Chevron_Follow",
+            value = "V",
+            position = {0, -radius + 7, 0},
+            parent = hmdBase.name
+        },
+        {
+            name = "JF39_HMD_HalfCircle_Chevron_Fixed",
+            value = "V",
+            position = {0, 75 - radius - 9, 0},
+            rotation = {180, 0, 0}
+        }
+    }
+    local chevronStringdefs = {
+        HUD_STRINGDEFS_DEF_X08[1] * 1.5,
+        HUD_STRINGDEFS_DEF_X08[2] * 1.5,
+        HUD_STRINGDEFS_DEF_X08[3],
+        HUD_STRINGDEFS_DEF_X08[4]
+    }
+
+    for _, chevronData in ipairs(chevrons) do
+        local chevron = CreateElement "ceStringPoly"
+        chevron.name = chevronData.name
+        chevron.value = chevronData.value
+        chevron.material = HUD_IND_FONT
+        chevron.alignment = "CenterCenter"
+        chevron.stringdefs = chevronStringdefs
+        chevron.init_pos = chevronData.position
+        chevron.init_rot = chevronData.rotation or {0, 0, 0}
+        chevron.parent_element = chevronData.parent
+        chevron.element_params = {"JF39_HMD", "JF39_HMD_HORIZONTAL_VIEW", "JF39_HMD_VERTICAL_VIEW"}
+        chevron.controllers = {
+            {"parameter_in_range", 0, 0.9, 1.1},
+            {"parameter_in_range", 1, 25, 360},
+            {"parameter_in_range", 2, -35, 190},
+            {"hud_check_power"}
+        }
+        AddHUDElement(chevron)
+    end
+end
+
+
 --HMD Circle
 local HMD_Circle		    = create_HMD_Circle(HMD_Circle, 0, 0, 2048, 2048, 2) 
 HMD_Circle.name			    = create_guid_string()
@@ -55,7 +182,24 @@ HMD_Circle.init_pos		    = {0 ,75, 0}
 HMD_Circle.init_rot		    = {0, 0, 0}
 HMD_Circle.element_params   = {"JF39_HMD","JF39_HMD_HORIZONTAL_VIEW","JF39_HMD_VERTICAL_VIEW"}          
 HMD_Circle.controllers      = {{"parameter_in_range" ,0, 0.9,1.1},{"parameter_in_range" ,1, 25,360},{"parameter_in_range" ,2, -35,190}}
+local circleCrossSize = 128
+local circleCrossHalfExtent = circleCrossSize * 2 / 7 / 2
+HMD_Circle.vertices = {
+    {-circleCrossHalfExtent, circleCrossHalfExtent},
+    {circleCrossHalfExtent, circleCrossHalfExtent},
+    {circleCrossHalfExtent, -circleCrossHalfExtent},
+    {-circleCrossHalfExtent, -circleCrossHalfExtent}
+}
+HMD_Circle.tex_coords = HMD_texture_box(
+    (2048 - circleCrossSize) / 2,
+    (2048 - circleCrossSize) / 2,
+    circleCrossSize,
+    circleCrossSize,
+    2048,
+    2048
+)
 AddHUDElement(HMD_Circle)
+
 
 -- Add caret ("<") next to "AS" value
 local caret_as = CreateElement "ceStringPoly"
@@ -103,6 +247,8 @@ AddHUDElement(hud_hdg_txt)
 
 dofile(LockOn_Options.script_path .. "JF-39/HMD/Indicator/HMD_NORMAL_NAV.lua")
 
+addHMDHalfCircle()
+
 ----------------------------------------------------------------------------------------
---                    File by whisky.actual@gmail.com - v.1.3.0                       --
+--                    File by whisky.actual@gmail.com - v.1.6.0                       --
 ----------------------------------------------------------------------------------------

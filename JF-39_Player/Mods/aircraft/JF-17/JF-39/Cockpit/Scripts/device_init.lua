@@ -27,14 +27,7 @@ MainPanel = {"DEKA_Device::JF_17::ccMainPanel", script_path .. "mainpanel_init.l
 -- Devices
 ----------------------------------------------------------------------------------------------------------------
 creators = {}
-----------------------------------------------------------------------------------------
---JF-39
-----------------------------------------------------------------------------------------
-creators[devices.JF39_Devices]	  = {"avLuaDevice"         	 ,script_path..	"JF-39/JF39_Devices.lua", {}}
-creators[devices.JF39_HUD]		  = {"avLuaDevice"           ,script_path..	"JF-39/HUD_Temp/Device/HUD Device.lua", {}}
-creators[devices.JF39_LCP]		  = {"avLuaDevice"           ,script_path..	"JF-39/LCP/Device/LCP_Device.lua", {}}
-creators[devices.animations] 	  = {"avLuaDevice"			 ,script_path.. "JF-39/animations.lua", {}}
-----------------------------------------------------------------------------------------
+
 creators[devices.ELECTRIC_SYSTEM] = {"DEKA_Device::JF_17::avPowerSystem", script_path .. "PowerSystem/avPowerSystem.lua", {}}
 creators[devices.AAP]             = {"DEKA_Device::JF_17::avAAP",         script_path .. "PowerSystem/avAAP.lua", {}}
 
@@ -57,9 +50,8 @@ creators[devices.WCS]             = {"DEKA_Device::JF_17::avWCS", script_path ..
 creators[devices.SMS]             = {"DEKA_Device::JF_17::avSMS", script_path .. "WCS/avSMS.lua", {}}
 
 creators[devices.HUD]             = {"DEKA_Device::JF_17::avHUD",  script_path .. "HUD/avHUD.lua", {}}
-creators[devices.HMD]             = {"DEKA_Device::JF_17::avHMD",  script_path .. "JF-39/HMD/avHMD.lua", {}} --whisky.actual@gmail.com
 creators[devices.UFCP]            = {"DEKA_Device::JF_17::avUFCP", script_path .. "UFCP/avUFCP_init.lua", {}}
-creators[devices.MFCD]            = {"DEKA_Device::JF_17::avMFCD", script_path .. "MFCD/avMFCD.lua", {}} --whisky.actual@gmail.com
+creators[devices.MFCD]            = {"DEKA_Device::JF_17::avMFCD", script_path .. "MFCD/avMFCD.lua", {}}
 
 creators[devices.SHARS]           = {"DEKA_Device::JF_17::avSHARS",      script_path .. "Nav/avSHARS.lua", {}}
 creators[devices.INS]             = {"DEKA_Device::JF_17::avINS",        script_path .. "Nav/avINS.lua", {}}
@@ -74,7 +66,7 @@ creators[devices.TACAN]           = {"DEKA_Device::JF_17::avTCN",          scrip
 creators[devices.INTERCOM]        = {"DEKA_Device::JF_17::avRadioINT",   script_path .. "Radio/avRadioINT.lua", {}}
 creators[devices.COMM1]           = {"DEKA_Device::JF_17::avRadioComm1", script_path .. "Radio/avRadioComm1.lua", {}}
 creators[devices.COMM2]           = {"DEKA_Device::JF_17::avRadioComm2", script_path .. "Radio/avRadioComm2.lua", {}}
-creators[devices.DATALINK]        = {"DEKA_Device::JF_17::avDataLink",   script_path .. "Radio/avDataLink.lua", {}}--Check this
+creators[devices.DATALINK]        = {"DEKA_Device::JF_17::avDataLink",   script_path .. "Radio/avDataLink.lua", {}}
 
 creators[devices.CNI]             = {"DEKA_Device::JF_17::avCNI",       script_path .. "Avionics/avCNI.lua", {}}
 creators[devices.ACP]             = {"DEKA_Device::JF_17::avACP",       script_path .. "Avionics/avACP.lua", {}}
@@ -95,17 +87,13 @@ creators[devices.MISC]            = {"DEKA_Device::JF_17::avMISC", script_path .
 creators[devices.CLOCK]           = {"DEKA_Device::JF_17::avClock", script_path .. "Clock/avClock.lua", {}}
 
 -- CONTROL_INDICATOR
-creators[devices.CTRL_IND]        = {"avLuaDevice", script_path .. "ControlsIndicator/ctrl_indicator_data.lua", {}} --whisky.actual@gmail.com
+creators[devices.CTRL_IND]        = {"avLuaDevice", script_path .. "ControlsIndicator/ctrl_indicator_data.lua", {}}
 creators[devices.MACRO]           = {"DEKA_Device::JF_17::avMacro", LockOn_Options.common_script_path .. "Macro_handler.lua", {}}
 
---creators[devices.NVG]             = {"avNightVisionGoggles", script_path .. "HELMET/NVG.lua", {}}
 creators[devices.NVG]             = {"DEKA_Device::JF_17::avNVG", script_path .. "HELMET/NVG.lua", {}}
 
--- Experimental
---creators[devices.PITO]            = {"DEKA_Device::JF_17::avPito", script_path .. "Avionics/avPito.lua", {}}
---creators[devices.TEST_DEV]        = {"DEKA_Device::JF_17::avTestDev", ""}
-
 creators[devices.EFFECT]          = {"DEKA_Device::JF_17::avEffect", script_path .. "Effects/avEffect.lua", {}}
+
 
 ----------------------------------------------------------------------------------------------------------------
 -- Indicators
@@ -118,8 +106,11 @@ indicators[#indicators + 1] = {"DEKA_Device::Common::ccDebugWin", script_path ..
 -- throttle/rudder/pitch/bank/brake/flaps/gears
 indicators[#indicators + 1] = {"ccIndicator", script_path .. "ControlsIndicator/Indicator/ctrl_indicator_page_init.lua"}
 
+-- HMD
+--indicators[#indicators + 1] = {"DEKA_Device::JF_17::ccHMD", script_path .. "HMD/Indicator/HMD_page_init.lua"}
+
 -- HUD
---indicators[#indicators + 1] = {"DEKA_Device::JF_17::ccHUD", script_path .. "HUD/Indicator/HUD_page_init.lua", devices.HUD, {{"CPT-HUD-CENTER"},{sx_l = 0,sy_l = 0,sz_l = 0,sh = 0,sw = 0}}}
+indicators[#indicators + 1] = {"DEKA_Device::JF_17::ccHUD", script_path .. "HUD/Indicator/HUD_page_init.lua", devices.HUD, {{"CPT-HUD-CENTER"},{sx_l = 0,sy_l = 0,sz_l = 0,sh = 0,sw = 0}}}
 
 -- UFCP LCD window
 indicators[#indicators + 1] = {"DEKA_Device::JF_17::ccUFCP", script_path .. "UFCP/UFCP_init_1.lua", devices.UFCP, {{"CPT-UFCP-1-CENTER","CPT-UFCP-1-DOWN","CPT-UFCP-1-RIGHT"}}}
@@ -144,37 +135,20 @@ indicators[#indicators + 1] = {"DEKA_Device::JF_17::ccClock", script_path .. "Cl
 
 indicators[#indicators + 1] = {"DEKA_Device::JF_17::ccHelmet", script_path .. "HELMET/HELMET_page_init.lua", devices.NVG}
 
+kneeboard_implementation = "DEKA_Device::JF_17::ccKneeBrdExt"
+dofile(LockOn_Options.common_script_path .. "KNEEBOARD/declare_kneeboard_device.lua")
+
 ----------------------------------------------------------------------------------------
 --JF-39
 ----------------------------------------------------------------------------------------
 -- JF39_HUD
-indicators[#indicators + 1] = {"DEKA_Device::JF_17::ccHUD", script_path .. "JF-39/HUD_Temp/Indicator/JF39_HUD_init.lua", devices.HUD, {{"CPT-HUD-CENTER"},{sx_l = 0,sy_l = 0.02,sz_l = 0,sh = 0,sw = 0}}}
-
--- New JF17_HUD
-indicators[#indicators + 1] = {"DEKA_Device::JF_17::ccHUD", script_path .. "HUD/Indicator/HUD_page_init.lua", devices.HUD, {{"CPT-HUD-CENTER"},{sx_l = 0,sy_l = 0,sz_l = 0,sh = 0,sw = 0}}}
+indicators[#indicators + 1] = {"DEKA_Device::JF_17::ccHUD", script_path .. "JF-39/HUD/Indicator/HUD_init.lua", devices.HUD, {{"CPT-HUD-CENTER","CPT-HUD-DOWN","CPT-HUD-RIGHT"}}}
 
 -- JF39_HMD
-indicators[#indicators + 6] = {"DEKA_Device::JF_17::ccHUD", script_path .. "/JF-39/HMD/Indicator/HMD_page_init.lua", devices.HMD, {{"JAS39-HUD-CENTER"},{sx_l = 0,sy_l = 0.0,sz_l = 0,sh = 0,sw = 0}}}
+indicators[#indicators + 1] = {"DEKA_Device::JF_17::ccHUD", script_path .. "/JF-39/HMD/Indicator/HMD_page_init.lua", devices.HUD, {{"JAS39-HUD-CENTER"},{sx_l = 0,sy_l = 0.0,sz_l = 0,sh = 0,sw = 0}}}
 
 -- JF39_LCP
-indicators[#indicators + 1] = {"ccIndicator", script_path..	"JF-39/LCP/Indicator/LCP_init.lua",	--init script
- nil, 
-    {
-		{"LCP_SCREEN_CENTER", "LCP_SCREEN_DOWN", "LCP_SCREEN_RIGHT"},	-- initial geometry anchor , triple of connector names. 
-		{sx_l =  0,  -- center position correction in meters (+forward , -backward)
-		 sy_l =  0,  -- center position correction in meters (+up , -down)
-		 sz_l =  0,  -- center position correction in meters (-left , +right)
-		 sh   =  0,  -- half height correction 
-		 sw   =  0,  -- half width correction 
-		 rz_l =  0,  -- rotation corrections  
-		 rx_l =  0,
-		 ry_l =  0}
-	}	
-}
-
-kneeboard_implementation = "DEKA_Device::JF_17::ccKneeBrdExt"
-dofile(LockOn_Options.common_script_path .. "KNEEBOARD/declare_kneeboard_device.lua")
-
+indicators[#indicators + 1] = {"ccIndicator", script_path..	"JF-39/LCP/Indicator/LCP_init.lua", nil, {{"LCP-CENTER","LCP-DOWN","LCP-RIGHT"}}}
 --------------------------------------
 
 -- Vaicom Pro
@@ -197,5 +171,5 @@ end
 ]]
 
 ----------------------------------------------------------------------------------------
---                    File by whisky.actual@gmail.com - v.1.4.0                       --
+--                    File by whisky.actual@gmail.com - v.1.6.0                       --
 ----------------------------------------------------------------------------------------

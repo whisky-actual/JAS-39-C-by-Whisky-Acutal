@@ -60,5 +60,5 @@ WA_RENDER.controllers     = {{'rdr_video_check', 2},}
 
 AddToUpper(WA_RENDER)
 ----------------------------------------------------------------------------------------
---                    File by whisky.actual@gmail.com - v.1.4.0                       --
+--                    File by whisky.actual@gmail.com - v.1.6.0                       --
 ----------------------------------------------------------------------------------------
